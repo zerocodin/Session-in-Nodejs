@@ -1,6 +1,8 @@
 const express = require('express');
 
 const authRoutes = require('./routes/auth.route')
+const homeRoutes = require('./routes/home.route')
+
 const createSession = require('./middleware/session.middleware')
 
 const app = express();
@@ -15,5 +17,7 @@ app.get('/',(req,res)=>{
 })
 
 app.use('/auth',authRoutes)
+
+app.use('/home', homeRoutes)
 
 module.exports = app;
